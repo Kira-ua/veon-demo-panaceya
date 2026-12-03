@@ -1,0 +1,66 @@
+---
+import { Picture } from "astro:assets";
+import { devicesMain, devicesMore } from "../data/clinic";
+---
+<section id="technology" class="section technology" aria-labelledby="technology-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="technology-title">Апарати</h2>
+      <p class="section__lead">Сім апаратів центру: лазерні платформи, HIFU, пресотерапія та радіохвильова хірургія.</p>
+    </div>
+
+    <div class="tech">
+      {devicesMain.map((d, i) => (
+        <figure class:list={["device", `device--${i}`]} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <Picture
+            src={d.image}
+            formats={["avif", "webp"]} fallbackFormat="webp"
+            widths={[320, 480, 720, 960]}
+            sizes={i === 0 ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 310px, 50vw"}
+            alt={d.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <h3 class="device__name">{d.name}</h3>
+            <p class="device__use">{d.use}</p>
+          </figcaption>
+        </figure>
+      ))}
+
+      <ul class="more" data-reveal style="--reveal-delay:180ms">
+        {devicesMore.map((d) => (
+          <li class="more__item">
+            <Picture src={d.image} formats={["avif", "webp"]} fallbackFormat="webp" widths={[96, 192]} sizes="96px" alt={d.alt} loading="lazy" decoding="async" />
+            <div>
+              <h3 class="more__name">{d.name}</h3>
+              <p class="more__use">{d.use}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gap); }
+  .device { margin: 0; display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+  .device--0 { grid-column: 1 / -1; }
+  .device figcaption { display: grid; gap: var(--s-1); }
+  .device__name { font-size: var(--fs-h3); }
+  .device__use, .more__use { font-size: var(--fs-small); color: var(--color-text-muted); }
+
+  .more { grid-column: 1 / -1; display: grid; border-top: var(--hair) solid var(--color-line); }
+  .more__item { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--s-4); align-items: center; padding: var(--s-4) 0; border-bottom: var(--hair) solid var(--color-line); }
+  .more__name { font-size: 1.25rem; }
+
+  @media (min-width: 1024px) {
+    .tech { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gap); row-gap: var(--s-7); }
+    .device--0 { grid-column: 1 / span 6; grid-row: 1 / span 2; }
+    .device--1 { grid-column: 7 / span 3; }
+    .device--2 { grid-column: 10 / span 3; }
+    .more { grid-column: 7 / span 6; align-self: end; }
+    .more__item { grid-template-columns: 6rem minmax(0, 1fr); }
+  }
+</style>

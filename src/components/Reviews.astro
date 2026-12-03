@@ -1,0 +1,43 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, NOTE_FUTURE } from "../data/clinic";
+---
+<section id="reviews" class="section reviews" aria-labelledby="reviews-title">
+  <div class="container reviews__grid">
+    <h2 id="reviews-title" class="reviews__title">Відгуки</h2>
+
+    <div class="score">
+      <p class="score__value num" aria-hidden="true">4,9</p>
+      <p class="score__text">Оцінка центру в Google: <strong class="num">4,9 з 5</strong>, понад <strong class="num">540</strong> відгуків пацієнтів.</p>
+      <FutureLink note={NOTE_FUTURE}>Усі відгуки</FutureLink>
+    </div>
+
+    <div class="licence">
+      <h3 class="licence__title">Ліцензований медичний центр</h3>
+      <p>{contacts.license}.</p>
+      <p class="licence__legal">{contacts.legal}, код ЄДРПОУ <span class="num">{contacts.edrpou}</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews { background: var(--color-surface); }
+  .reviews__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+  .score { display: grid; gap: var(--s-3); justify-items: start; }
+  .score__value {
+    font-family: var(--font-display); font-weight: 400; line-height: 0.9; letter-spacing: -0.02em;
+    font-size: clamp(6rem, 3.8rem + 9vw, 12rem); color: var(--color-accent-ink);
+  }
+  .score__text { font-size: var(--fs-lead); max-width: 24em; }
+  .score__text strong { font-weight: 500; }
+  .licence { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: var(--hair) solid var(--color-border); max-width: 30rem; }
+  .licence__title { font-size: var(--fs-h3); }
+  .licence__legal { font-size: var(--fs-small); color: var(--color-text-muted); }
+
+  @media (min-width: 1024px) {
+    .reviews__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+    .reviews__title { grid-column: 1 / -1; }
+    .score { grid-column: 1 / span 6; }
+    .licence { grid-column: 8 / span 5; }
+  }
+</style>

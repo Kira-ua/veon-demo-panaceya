@@ -1,0 +1,118 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, NOTE_FORM, NOTE_FUTURE } from "../data/clinic";
+---
+<section id="contacts" class="section contacts" data-rec="W-R015,W-R008" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__info">
+      <h2 id="contacts-title">Контакти</h2>
+
+      <div class="place">
+        <h3 class="visually-hidden">Адреса і графік</h3>
+        <p class="place__address">{contacts.address}<br /><span class="place__city">{contacts.city}</span></p>
+        <a class="text-link" href={contacts.map} rel="noopener" target="_blank"><Icon name="pin" />Прокласти маршрут<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+        <dl class="hours">
+          {contacts.schedule.map((s) => (
+            <div><dt>{s.days}</dt><dd class="num">{s.time}</dd></div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="notice" role="note">
+        <h3 class="notice__title">Важлива інформація</h3>
+        <p><strong>Під час повітряної тривоги ЦДЕМ «Панацея» не працює.</strong> При аварійних відключеннях світла вхід — через запасний вхід (через під'їзд).</p>
+        <p>Подзвонивши на рецепцію, ви зможете скористатися допомогою адміністраторів. У разі будь-яких змін адміністратори нададуть потрібну інформацію: зв'яжуться і перенесуть візит на інший час.</p>
+      </div>
+
+      <div class="reach">
+        <ul class="reach__phones">
+          {contacts.phones.map((p) => <li><a class="num" href={p.href}>{p.label}</a></li>)}
+        </ul>
+        <div class="reach__buttons">
+          <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" />Зателефонувати</a>
+          <a class="btn btn--line" href={contacts.telegram} rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="callback">
+      <h3 id="callback-title" class="callback__title">Передзвоніть мені</h3>
+      <p class="callback__lead">Залиште ім'я та телефон, коментар — за бажанням.</p>
+      <form class="form" aria-labelledby="callback-title">
+        <div class="field">
+          <label for="cb-name">Ваше ім'я</label>
+          <input id="cb-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="cb-phone">Телефон</label>
+          <input id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 0__ ___ __ __" aria-describedby="cb-phone-hint" required />
+          <p id="cb-phone-hint" class="field__hint">Номер повністю, наприклад +38 0XX XXX XX XX</p>
+        </div>
+        <div class="field">
+          <label for="cb-comment">Коментар <span class="field__opt">(необов'язково)</span></label>
+          <textarea id="cb-comment" name="comment" rows="3"></textarea>
+        </div>
+        <p class="form__consent">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних відповідно до <FutureLink note={NOTE_FUTURE}>політики конфіденційності</FutureLink>.</p>
+        <button class="btn form__submit" type="button" aria-disabled="true" aria-describedby="cb-note">Передзвоніть мені</button>
+        <p id="cb-note" class="form__note">{NOTE_FORM}. Поки що зателефонуйте на <a class="num" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a> або напишіть у <a href={contacts.telegram} rel="noopener">Telegram</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+  .contacts__info { display: grid; gap: var(--s-6); align-content: start; }
+
+  .place { display: grid; gap: var(--s-3); justify-items: start; }
+  .place__address { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.25; }
+  .place__city { font-family: var(--font-body); font-size: var(--fs-text); color: var(--color-text-muted); }
+  .place .text-link svg { width: 1.25rem; height: 1.25rem; }
+  .hours { display: grid; gap: var(--s-1); margin: var(--s-2) 0 0; min-width: min(100%, 18rem); }
+  .hours div { display: flex; justify-content: space-between; gap: var(--s-5); padding-bottom: var(--s-1); border-bottom: var(--hair) solid var(--color-line); }
+  .hours dt { color: var(--color-text-muted); }
+  .hours dd { margin: 0; font-weight: 500; }
+
+  .notice { display: grid; gap: var(--s-3); padding: var(--s-5); background: var(--color-surface); border-radius: var(--radius); }
+  .notice__title { font-family: var(--font-body); font-size: var(--fs-ui); font-weight: 500; color: var(--color-accent-ink); }
+  .notice p { font-size: 0.9375rem; }
+  .notice strong { font-weight: 500; }
+
+  .reach { display: grid; gap: var(--s-4); }
+  .reach__phones { display: grid; gap: var(--s-1); }
+  .reach__phones a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-display); font-size: var(--fs-h3); text-decoration: none; }
+  .reach__phones a:hover { color: var(--color-accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .reach__buttons { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .reach__buttons .btn { flex: 1 1 15rem; }
+
+  .callback { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-6); border-top: var(--hair) solid var(--color-border); }
+  .callback__title { font-size: var(--fs-h3); }
+  .callback__lead { color: var(--color-text-muted); }
+  .form { display: grid; gap: var(--s-4); margin-top: var(--s-3); }
+  .field { display: grid; gap: var(--s-2); }
+  .field label { font-size: 0.9375rem; font-weight: 500; }
+  .field__opt { font-weight: 400; color: var(--color-text-muted); }
+  .field input, .field textarea {
+    width: 100%; min-height: 3rem; padding: var(--s-3) var(--s-4);
+    background: var(--color-surface); border: var(--hair) solid var(--color-border); border-radius: var(--radius);
+    transition: border-color var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out);
+  }
+  .field textarea { resize: vertical; min-height: 6rem; }
+  .field input::placeholder { color: var(--color-text-muted); opacity: 1; }
+  .field input:hover, .field textarea:hover { border-color: var(--color-text); }
+  .field input:focus-visible, .field textarea:focus-visible { background: var(--color-bg); }
+  .field__hint { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .form__consent { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .form__submit { justify-self: start; }
+  .form__note { font-size: var(--fs-small); color: var(--color-text); }
+  .form__note a { font-weight: 500; }
+  .form__note a:hover { color: var(--color-accent-ink); }
+
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .contacts__info { grid-column: 1 / span 6; }
+    .callback { grid-column: 8 / span 5; padding: var(--s-6); background: var(--color-bg); border: var(--hair) solid var(--color-border); border-radius: var(--radius); }
+    .reach__buttons .btn { flex: 0 0 auto; }
+  }
+</style>

@@ -1,0 +1,34 @@
+/* Правила для вкладених елементів (зображення, посилання з інших компонентів) і станів сторінки */
+/* Contacts */
+:root .form__consent .future-link { min-height: 0; }
+/* Directions */
+:root .directions__head .directions__all { justify-self: start; font-weight: 500; }
+:root .catalog__body .catalog__more { justify-self: start; font-size: 0.9375rem; }
+/* Dock */
+html.js:not(.past-hero) .dock { transform: translateY(var(--bar-h, 4rem)); }
+html.js:not(.past-hero) .bar { visibility: hidden; transition: visibility 0s linear var(--dur-bar); }
+html.js:not(.past-hero) .cookie { display: none; }
+:root .cookie__text .future-link { min-height: 0; }
+@media (max-width: 1023px) { body { padding-bottom: calc(var(--s-8) + var(--s-2)); } }
+@media (min-width: 1024px) { html.js:not(.past-hero) .dock { transform: none; } }
+/* Doctors */
+:root .doc__photo img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 20%; }
+:root .doc__text .doc__more { justify-self: start; font-size: var(--fs-small); }
+/* Header */
+html.js .site-header { position: fixed; }
+/* Hero */
+:root .hero-sentinel { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none; }
+:root .hero__photo img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: 50% 45%; }
+@media (min-width: 1024px) { :root .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 30%; } }
+/* Start */
+:root .index__thumb img { width: 100%; height: 100%; object-fit: cover; }
+:root .index__row .index__more { grid-column: 2; justify-self: start; font-size: 0.9375rem; }
+@media (min-width: 768px) { :root .index__row .index__more { grid-column: 2; } }
+@media (min-width: 1024px) { :root .index__main, :root .index__row .index__more { grid-column: 1; } }
+@media (min-width: 1024px) { :root .window__shot img { width: 100%; height: 100%; object-fit: cover; } }
+/* Technology */
+:root .device img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; }
+:root .device--0 img { aspect-ratio: 4 / 5; }
+:root .more__item img { width: 4.5rem; height: 4.5rem; object-fit: cover; }
+@media (min-width: 1024px) { :root .device--0 img { aspect-ratio: 3 / 4; } }
+@media (min-width: 1024px) { :root .more__item img { width: 6rem; height: 6rem; } }

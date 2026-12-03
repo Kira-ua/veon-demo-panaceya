@@ -1,0 +1,66 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { doctors, NOTE_FUTURE } from "../data/clinic";
+---
+<section id="doctors" class="section doctors on-dark" data-rec="W-R012" aria-labelledby="doctors-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="doctors-title">Лікарі</h2>
+      <p class="section__lead">Лікарі-дерматовенерологи, косметологи та трихологи, які працюють за єдиними протоколами центру.</p>
+    </div>
+
+    <ul class="team">
+      {doctors.map((d, i) => (
+        <li class:list={["doc", { "doc--senior": d.senior }]} data-reveal style={`--reveal-delay:${(i % 3) * 60}ms`}>
+          <div class="doc__photo">
+            <Picture
+              src={d.image}
+              formats={["avif", "webp"]} fallbackFormat="webp"
+              widths={[240, 360, 480, 720]}
+              sizes={d.senior ? "(min-width: 1024px) 300px, (min-width: 768px) 40vw, 45vw" : "(min-width: 1024px) 420px, 50vw"}
+              alt={`${d.name}, ${d.role.toLowerCase()}`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="doc__text">
+            <h3 class="doc__name">{d.name}</h3>
+            {d.marks.length > 0 && (
+              <ul class="doc__marks">
+                {d.marks.map((m) => <li>{m}</li>)}
+              </ul>
+            )}
+            <p class="doc__role">{d.role}</p>
+            <FutureLink note={NOTE_FUTURE} class="doc__more">Сторінка лікаря</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gap); }
+  .doc { display: grid; align-content: start; gap: var(--s-3); min-width: 0; }
+  .doc__text { display: grid; gap: var(--s-2); align-content: start; }
+  .doc__name { font-size: var(--fs-h3); }
+  .doc__role { font-size: var(--fs-small); line-height: 1.45; color: var(--color-ivory-muted); }
+  .doc__marks { display: grid; gap: var(--s-1); font-size: var(--fs-small); line-height: 1.4; color: var(--color-ivory); }
+  .doc__marks li { display: flex; gap: var(--s-2); align-items: baseline; }
+  .doc__marks li::before { content: ""; flex: none; width: 1rem; height: var(--hair); background: var(--color-accent); transform: translateY(-0.3em); }
+
+  .doc--senior { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .doc--senior .doc__name { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
+
+  @media (min-width: 768px) {
+    .team { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .doc { grid-column: span 2; }
+    .doc--senior { grid-column: span 3; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
+  }
+  @media (min-width: 1024px) {
+    .team { row-gap: var(--s-8); }
+    .doc--senior { gap: var(--s-5); }
+    .doc--senior .doc__text { padding-top: var(--s-2); }
+  }
+</style>

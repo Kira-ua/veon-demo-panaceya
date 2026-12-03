@@ -1,0 +1,56 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { directions, NOTE_FUTURE } from "../data/clinic";
+---
+<section id="directions" class="section directions" aria-labelledby="directions-title">
+  <div class="container">
+    <div class="directions__head">
+      <div class="section__head">
+        <h2 id="directions-title">Напрями</h2>
+        <p class="section__lead">Десять напрямів центру: від дерматології та трихології до лазерних і апаратних методик.</p>
+      </div>
+      <FutureLink note={NOTE_FUTURE} class="directions__all">Усі послуги та ціни</FutureLink>
+    </div>
+
+    <ol class="catalog">
+      {directions.map((d, i) => (
+        <li class="catalog__item">
+          <span class="catalog__num num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div class="catalog__body">
+            <h3 class="catalog__title">{d.title}</h3>
+            {d.items.length > 0 && (
+              <ul class="catalog__items">
+                {d.items.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
+            <FutureLink note={NOTE_FUTURE} class="catalog__more">Послуги й ціни напряму</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .directions { background: var(--color-surface); }
+  .directions__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-7); }
+  .directions__head .section__head { margin-bottom: 0; }
+
+  .catalog { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s-8); counter-reset: none; }
+  .catalog__item {
+    display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--s-4);
+    padding: var(--s-5) 0; border-top: var(--hair) solid var(--color-border);
+  }
+  .catalog__num { font-size: var(--fs-small); font-weight: 500; color: var(--color-accent-ink); padding-top: 0.45rem; }
+  .catalog__body { display: grid; gap: var(--s-2); min-width: 0; }
+  .catalog__title { font-size: var(--fs-h3); }
+  .catalog__items { display: grid; gap: var(--s-1); font-size: 0.9375rem; color: var(--color-text-muted); }
+
+  @media (min-width: 768px) {
+    .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; }
+  }
+  @media (min-width: 1024px) {
+    .directions__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+    .catalog__item { grid-template-columns: 3.5rem minmax(0, 1fr); padding: var(--s-6) 0; }
+  }
+</style>

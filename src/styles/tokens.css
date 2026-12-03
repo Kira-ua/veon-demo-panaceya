@@ -1,0 +1,78 @@
+/* Hallmark · shape: index-first + photographic portrait · genre: editorial · theme: custom · job: book · idea: "Тут спершу дивиться лікар: жалоба → лікар → метод → ціна" · vibe: "тихий лікарський кабінет, наукова точність, тепла бронза"
+ * paper: #FFFFFF / deep #241915 · accent: #B18452 · display: Piazzolla · body: IBM Plex Sans · hero: H1 і квиток консультації 900 ₴ зліва на какао, портрет професора з атласом до краю справа · nav: якорі + номер + «Записатися» · footer: какао, контакти й ліцензія · imagery: client photos · signature: кругле «поле дерматоскопа» в індексі скарг
+ * axes: mixed(dark hero)/roman-serif/warm · surface: absolute · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, only the client's own photos at their real crops; the complaint window gives them a second life instead of a gallery */
+/* Hallmark · waive 7b · --color-bg #FFFFFF in tokens.css · concept §5.2/§5.6: clean medical white of the "procedure rooms" is the counterpart of the cacao "cabinet"; warmth comes from cacao, bronze and the surface #EFEEEC */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts, §5.6–5.9). One token system. */
+:root {
+  /* colour, §5.6 */
+  --color-deep: #241915;
+  --color-deep-2: #33251E;
+  --color-ivory: #F4EFE9;
+  --color-ivory-muted: #BFB2A6;
+  --color-bg: #FFFFFF;
+  --color-surface: #EFEEEC;
+  --color-text: #1E1612;
+  --color-text-muted: #5F554F;
+  --color-accent: #B18452;
+  --color-accent-ink: #80592B;
+  --color-accent-soft: #E9D8BF;
+  --color-line: #DCD8D3;
+  --color-border: #8C847D;
+  --color-danger: #A13A2E;
+  --color-deep-veil: rgb(36 25 21 / 0.9);
+  --color-deep-line: rgb(244 239 233 / 0.16);
+
+  /* type, §5.7 (fluid between 390 and 1440) */
+  --font-display: "Piazzolla", "Piazzolla Fallback", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Plex Fallback", Arial, sans-serif;
+  --fs-h1: clamp(2.375rem, 1.586rem + 3.238vw, 4.5rem);
+  --fs-h2: clamp(2.125rem, 1.614rem + 2.095vw, 3.5rem);
+  --fs-index: clamp(1.75rem, 1.286rem + 1.905vw, 3rem);
+  --fs-h3: clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);
+  --fs-price: clamp(2rem, 1.721rem + 1.143vw, 2.75rem);
+  --fs-lead: clamp(1rem, 0.94rem + 0.24vw, 1.125rem);
+  --fs-text: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
+  --fs-ui: 1rem;
+  --fs-small: 0.875rem;
+  --lh-tight: 1.06;
+  --lh-head: 1.1;
+  --lh-text: 1.55;
+
+  /* space, §5.8: 4/8 scale */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section-y: clamp(4.5rem, 3.2rem + 5.333vw, 8rem);
+  --gutter: clamp(1.25rem, 0.321rem + 3.81vw, 3.75rem);
+  --gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  --space: var(--gutter);
+  --container: 82.5rem;
+  --header-h: 4rem;
+
+  /* shape */
+  --radius: 2px;
+  --radius-pill: 999px;
+  --hair: 1px;
+  --btn-h: 3.25rem;
+  --window: 22.5rem;
+  --thumb: 3.5rem;
+
+  /* motion, §5.9 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-ui: 200ms;
+  --dur-window: 450ms;
+  --dur-bar: 280ms;
+  --dur-head: 240ms;
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 5rem; --btn-h: 3rem; }
+}

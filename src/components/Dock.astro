@@ -1,0 +1,92 @@
+---
+// Fixed bottom dock: compact cookie strip (W-R013) above the phone bar "Зателефонувати / Telegram" (W-R008).
+// They share one container, so they can never overlap each other or the page's buttons.
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, NOTE_FUTURE } from "../data/clinic";
+---
+<div class="dock" data-dock>
+  <div class="cookie" data-cookie data-rec="W-R013" role="region" aria-label="Файли cookie" hidden>
+    <p class="cookie__text">Файли cookie аналітики вмикаються лише з вашої згоди. <FutureLink note={NOTE_FUTURE} class="cookie__more">Детальніше</FutureLink></p>
+    <div class="cookie__actions">
+      <button class="cookie__btn" type="button" data-cookie-choice="denied">Відхилити</button>
+      <button class="cookie__btn cookie__btn--accept" type="button" data-cookie-choice="granted">Дозволити</button>
+    </div>
+  </div>
+  <nav class="bar on-dark" aria-label="Швидкий зв'язок" data-rec="W-R008" data-bar>
+    <a class="bar__btn" href={contacts.phoneMain.href}><Icon name="phone" />Зателефонувати</a>
+    <a class="bar__btn bar__btn--tg" href={contacts.telegram} rel="noopener"><Icon name="telegram" />Telegram</a>
+  </nav>
+</div>
+
+<style>
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; pointer-events: none; transition: transform var(--dur-bar) var(--ease-out); }
+  .dock > * { pointer-events: auto; }
+
+  .bar { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); padding: var(--s-2) var(--gutter) calc(var(--s-2) + env(safe-area-inset-bottom)); border-top: var(--hair) solid var(--color-deep-line); }
+  .bar__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 3rem;
+    border-radius: var(--radius-pill); font-size: var(--fs-ui); font-weight: 500; text-decoration: none;
+    background: var(--color-accent); color: var(--color-deep);
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+  .bar__btn svg { width: 1.25rem; height: 1.25rem; }
+  .bar__btn--tg { background: transparent; color: var(--color-ivory); border: var(--hair) solid currentColor; }
+  .bar__btn:hover { background: var(--color-accent-soft); }
+  .bar__btn--tg:hover { background: var(--color-deep-2); }
+
+  /* Shown after the hero leaves the screen (class from Header.astro); without scripts it simply stays visible */
+
+  .cookie {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4);
+    margin: 0 var(--s-2) var(--s-2); padding: var(--s-3) var(--s-4);
+    background: var(--color-bg); color: var(--color-text); border: var(--hair) solid var(--color-border); border-radius: var(--radius);
+    font-size: var(--fs-small); line-height: 1.4;
+  }
+  .cookie[hidden] { display: none; }
+  /* The strip waits until the first screen is passed, so it never covers the hero's actions or caption */
+  .cookie__text { flex: 1 1 16rem; }
+  .cookie__actions { display: flex; gap: var(--s-2); }
+  .cookie__btn {
+    min-height: 2.75rem; padding: 0 var(--s-4); border-radius: var(--radius-pill); cursor: pointer;
+    background: transparent; border: var(--hair) solid var(--color-border); font-size: var(--fs-small); font-weight: 500;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+  .cookie__btn:hover { background: var(--color-surface); }
+  .cookie__btn--accept { border-color: var(--color-text); }
+
+  @media (max-width: 1023px) {
+  }
+  @media (min-width: 1024px) {
+    .bar { display: none; }
+    .dock { left: auto; right: var(--s-5); bottom: var(--s-5); max-width: 36rem; }
+    .cookie { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dock { transition: none; }
+  }
+</style>
+
+<script>
+  const KEY = "panaceya-cookie-choice";
+  const strip = document.querySelector<HTMLElement>("[data-cookie]");
+  const bar = document.querySelector<HTMLElement>("[data-bar]");
+  const dock = document.querySelector<HTMLElement>("[data-dock]");
+  let stored: string | null = null;
+  try { stored = localStorage.getItem(KEY); } catch { /* storage blocked */ }
+  if (strip && !stored) {
+    strip.hidden = false;
+    strip.querySelectorAll<HTMLButtonElement>("[data-cookie-choice]").forEach((b) =>
+      b.addEventListener("click", () => {
+        try { localStorage.setItem(KEY, b.dataset.cookieChoice || "denied"); } catch { /* storage blocked */ }
+        strip.hidden = true;
+      }),
+    );
+  }
+  // Keep the bar height in a variable so the hidden state slides exactly its own height.
+  if (bar && dock) {
+    const set = () => dock.style.setProperty("--bar-h", `${bar.offsetHeight}px`);
+    set();
+    new ResizeObserver(set).observe(bar);
+  }
+</script>

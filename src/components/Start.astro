@@ -1,0 +1,150 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { complaints, contacts, NOTE_FUTURE } from "../data/clinic";
+
+// One picture per unique photo for the "dermatoscope field" window.
+const shots = [...new Map(complaints.map((c) => [c.image.src, c])).values()];
+const shotIndex = (src: string) => shots.findIndex((s) => s.image.src === src);
+---
+<section id="start" class="section start" data-rec="W-R011,W-R007" aria-labelledby="start-title">
+  <div class="container start__grid">
+    <div class="section__head start__head">
+      <h2 id="start-title">З чим ви прийшли</h2>
+      <p class="section__lead">Оберіть, що вас турбує, і побачите перший крок та його ціну. Якщо ще не знаєте, що саме вам потрібно, почніть з консультації.</p>
+    </div>
+
+    <ol class="index" data-index>
+      {complaints.map((c, i) => (
+        <li class:list={["index__row", { "is-active": i === 0 }]} data-shot={shotIndex(c.image.src)} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="index__thumb" aria-hidden="true">
+            <Picture src={c.image} formats={["avif", "webp"]} fallbackFormat="webp" widths={[56, 112]} sizes="56px" alt="" loading="lazy" decoding="async" />
+          </span>
+          <div class="index__main">
+            <h3 class="index__title">{c.title}</h3>
+            <p class="index__step">{c.step}</p>
+          </div>
+          {c.prices.length > 0 && (
+            <dl class="index__prices">
+              {c.prices.map((p) => (
+                <div>
+                  <dt>{p.what}</dt>
+                  <dd class="num">{p.price}<span class="cur">₴</span></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <FutureLink note={NOTE_FUTURE} class="index__more">Детальніше</FutureLink>
+        </li>
+      ))}
+    </ol>
+
+    <div class="window" aria-hidden="true">
+      <div class="window__stick">
+      <div class="window__field" data-window>
+        {shots.map((s, i) => (
+          <div class:list={["window__shot", { "is-active": i === 0 }]} data-shot={i}>
+            <Picture src={s.image} formats={["avif", "webp"]} fallbackFormat="webp" widths={[360, 720]} sizes="360px" alt="" loading="lazy" decoding="async" />
+          </div>
+        ))}
+      </div>
+      <p class="window__caption" data-window-caption>{complaints[0].caption}</p>
+      </div>
+    </div>
+
+    <div class="start__cta">
+      <p>Запишіться на перший крок телефоном або в Telegram.</p>
+      <div class="start__buttons">
+        <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" />Зателефонувати</a>
+        <a class="btn btn--line" href={contacts.telegram} rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-captions set:html={JSON.stringify(complaints.map((c) => c.caption))} />
+</section>
+
+<style>
+  .start__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .start__head { margin-bottom: var(--s-6); }
+
+  .index { border-top: var(--hair) solid var(--color-line); }
+  .index__row {
+    position: relative; isolation: isolate; display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr); gap: var(--s-2) var(--s-4);
+    align-items: start; padding: var(--s-5) 0; border-bottom: var(--hair) solid var(--color-line); min-height: 4rem;
+  }
+  .index__row::before {
+    content: ""; position: absolute; inset: 0 calc(var(--s-4) * -1); background: var(--color-surface); z-index: -1;
+    opacity: 0; transition: opacity var(--dur-ui) var(--ease-out);
+  }
+  .index__row:hover::before, .index__row:focus-within::before { opacity: 1; }
+  .index__thumb { grid-row: 1 / span 3; width: var(--thumb); height: var(--thumb); border-radius: 50%; overflow: clip; border: var(--hair) solid var(--color-accent); }
+  .index__main { display: grid; gap: var(--s-1); min-width: 0; }
+  .index__title { font-family: var(--font-display); font-size: var(--fs-index); line-height: 1.12; font-weight: 400; letter-spacing: -0.005em; }
+  .index__step { font-size: 0.9375rem; color: var(--color-text-muted); max-width: 34em; }
+  .index__prices { display: grid; gap: var(--s-1); margin: 0; grid-column: 2; }
+  .index__prices div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+  .index__prices dt { font-size: 0.9375rem; }
+  .index__prices dd { margin: 0; font-family: var(--font-display); font-size: 1.375rem; font-weight: 450; white-space: nowrap; color: var(--color-text); }
+
+  .window { display: none; }
+
+  .start__cta { display: grid; gap: var(--s-4); margin-top: var(--s-7); }
+  .start__cta p { font-size: var(--fs-lead); }
+  .start__buttons { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .start__buttons .btn { flex: 1 1 15rem; }
+
+  @media (min-width: 768px) {
+    .index__row { grid-template-columns: var(--thumb) minmax(0, 1fr) minmax(0, 18rem); }
+    .index__prices { grid-column: 3; grid-row: 1 / span 2; padding-top: var(--s-2); }
+    .start__buttons .btn { flex: 0 0 auto; }
+  }
+
+  @media (min-width: 1024px) {
+    .start__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .start__head { grid-column: 1 / span 8; margin-bottom: var(--s-7); }
+    .index { grid-column: 1 / span 8; }
+    .index__row { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); column-gap: var(--s-6); padding: var(--s-5) 0; }
+    .index__thumb { display: none; }
+    .index__prices { grid-column: 2; grid-row: 1 / span 2; }
+
+    .window { display: block; grid-column: 9 / span 4; grid-row: 2; position: relative; }
+    .window__stick { position: sticky; top: calc(var(--header-h) + var(--s-7)); }
+    .window__field {
+      position: relative;
+      width: min(100%, var(--window)); aspect-ratio: 1; margin-left: auto;
+      border-radius: 50%; border: var(--hair) solid var(--color-accent); padding: var(--s-2);
+    }
+    .window__shot { position: absolute; inset: var(--s-2); border-radius: 50%; overflow: clip; clip-path: circle(0% at 50% 50%); opacity: 0; transition: clip-path var(--dur-window) var(--ease-out), opacity var(--dur-window) var(--ease-out); }
+    .window__shot.is-active { clip-path: circle(50% at 50% 50%); opacity: 1; }
+    .window__caption {
+      width: min(100%, var(--window)); margin: var(--s-4) 0 0 auto; text-align: center;
+      font-size: var(--fs-small); color: var(--color-text-muted);
+    }
+    .start__cta { grid-column: 1 / span 8; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .window__shot { transition: none; }
+  }
+</style>
+
+<script>
+  const index = document.querySelector<HTMLElement>("[data-index]");
+  const shots = document.querySelectorAll<HTMLElement>("[data-window] .window__shot");
+  const caption = document.querySelector<HTMLElement>("[data-window-caption]");
+  const captionsEl = document.querySelector<HTMLScriptElement>("[data-captions]");
+  const captions: string[] = captionsEl ? JSON.parse(captionsEl.textContent || "[]") : [];
+  if (index && shots.length) {
+    const rows = [...index.querySelectorAll<HTMLElement>(".index__row")];
+    const activate = (row: HTMLElement) => {
+      const shot = row.dataset.shot;
+      rows.forEach((r) => r.classList.toggle("is-active", r === row));
+      shots.forEach((s) => s.classList.toggle("is-active", s.dataset.shot === shot));
+      if (caption) caption.textContent = captions[rows.indexOf(row)] ?? "";
+    };
+    rows.forEach((row) => {
+      row.addEventListener("pointerenter", () => activate(row));
+      row.addEventListener("focusin", () => activate(row));
+    });
+  }
+</script>
